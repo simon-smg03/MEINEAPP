@@ -5,11 +5,11 @@ export async function eintragHinzufuegen(text) {
   if (!bereinigerText) {
     return {ok: false, hinweis: "Bitte gib einen Text ein."};
   }
-  const eintraege = (await laden('eintraege')) || [];
+  const eintraege = await laden('eintraege', []);
   const neuerEintrag = {
     id:crypto.randomUUID(),
     text: bereinigerText,
-    erstelltAm: new Date.now()
+    erstelltAm:Date.now()
   };
   eintraege.push(neuerEintrag);
   await speichern('eintraege', eintraege);
