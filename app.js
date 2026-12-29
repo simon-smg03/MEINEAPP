@@ -1,9 +1,13 @@
 import { eintragHinzufuegen, alleEintraege, eintragLoeschen, eintragBearbeiten } from './scripts/gratitude.js';
+import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
 
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
 const hinweisAnzeige = document.getElementById('hinweis');
 const speichernKnopf = document.getElementById('speichern');
 const listeAnzeige = document.getElementById('liste');
+const zielButton = document.getElementById('zielButton');
+const zielFeld = document.getElementById('ziel');
+const zielText = document.getElementById('zielText');
 
 speichernKnopf.addEventListener('click', async () => {
   const ergebnis = await eintragHinzufuegen(dankbarkeitFeld.value);
@@ -12,6 +16,16 @@ speichernKnopf.addEventListener('click', async () => {
     dankbarkeitFeld.value = '';
     await listeZeigen();
   }
+});
+
+zielButton.addEventListener("click", async () => {
+  const ergebnis = await zielSpeichern(zielFeld.value);
+  if (!ergebnis.ok) {
+    hinweisAnzeige.textContent = ergebnis.hinweis;
+    return;
+  }
+  hinweisAnzeige.textContent = "";
+  await zielAnzeigen();
 });
 
 async function listeZeigen() {
@@ -54,3 +68,16 @@ async function listeZeigen() {
 }
 
 listeZeigen();
+async function zielAnzeigen() {
+  const ziel = await zielVonHeute();
+
+  if (ziel) {
+    zielText.textContent = ziel.text;
+    zielText.hidden = false;
+    zielFeld.hidden = true;
+  } else {
+    zielText.hidden = true;
+    zielFeld.hidden = false;
+  }
+}
+zielAnzeigen();
