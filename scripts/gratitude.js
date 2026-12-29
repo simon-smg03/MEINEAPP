@@ -1,5 +1,4 @@
 import { laden, speichern } from './storage.js';
-
 export async function eintragHinzufuegen(text) {
   const bereinigerText = text.trim();
   if (!bereinigerText) {
@@ -14,4 +13,7 @@ export async function eintragHinzufuegen(text) {
   eintraege.push(neuerEintrag);
   await speichern('eintraege', eintraege);
   return {ok: true, hinweis: "Eintrag erfolgreich hinzugefügt."};
+}
+export async function alleEintraege() {
+  return await laden('eintraege', []);
 }
