@@ -3,10 +3,6 @@ import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
 import { zufallsZitat } from "./scripts/quotes.js";
 import { hintergrundAnwenden } from "./scripts/backgrounds.js";
 
-// in bildschirmZeigen():
-// TODO 3: Zitat mit await holen
-// TODO 4: den Text mit textContent in #zitat schreiben
-
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
 const hinweisAnzeige = document.getElementById('hinweis');
 const dankbarkeitSpeichernButton = document.getElementById('speichern');
