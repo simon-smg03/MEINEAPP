@@ -38,6 +38,33 @@ input, textarea, button {
   background: rgb(255, 255, 255);
   color: rgb(0, 0, 0);
 }
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#ziel, #dankbarkeit {
+  border: none;
+  background: transparent;
+  color: white;
+  font: size 16px;
+  text-align: center;
+  outline: none;
+}
+
+#dankbarkeit {
+  resize: none;
+}
+
+#ziel::placeholder,
+
+#dankbarkeit::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
 
 #speichern {
   background: rgb(0, 0, 0);

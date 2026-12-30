@@ -1,4 +1,4 @@
-import { eintragHinzufuegen, alleEintraege, eintragLoeschen, eintragBearbeiten } from './scripts/gratitude.js';
+import { eintragHinzufuegen, alleEintraege } from './scripts/gratitude.js';
 import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
 import { zufallsZitat } from "./scripts/quotes.js";
 import { hintergrundAnwenden, naechsterHintergrund } from "./scripts/backgrounds.js";
@@ -26,6 +26,8 @@ dankForm.addEventListener('submit', async (event) => {
     dankbarkeitFeld.value = '';
     await listeZeigen();
     dankbarkeitSpeichernButton.hidden = true;
+    dankForm.hidden = true;
+    dankbarkeitFeld.hidden = true;
   }
 });
 dankbarkeitFeld.addEventListener('keydown', (event) => {
@@ -50,7 +52,9 @@ async function listeZeigen() {
   const eintraege = await alleEintraege();
   listeAnzeige.replaceChildren();
 
-  for (const eintrag of eintraege) {
+  const neuesteEintraege = eintraege.slice(0, 5);
+
+  for (const eintrag of neuesteEintraege) {
     const div = document.createElement('div');
 
     const datum = document.createElement('p');
@@ -59,28 +63,7 @@ async function listeZeigen() {
     const text = document.createElement('p');
     text.textContent = eintrag.text;
 
-    const bearbeiten = document.createElement('button');
-    bearbeiten.textContent = 'Bearbeiten';
-    bearbeiten.addEventListener('click', async () => {
-      const neuerText = prompt('Neuen Text eingeben:', eintrag.text);
-      if (neuerText !== null) {
-        const ergebnis = await eintragBearbeiten(eintrag.id, neuerText);
-        hinweisAnzeige.textContent = ergebnis.hinweis;
-        await listeZeigen();
-      }
-    });
-
-    const loeschen = document.createElement('button');
-    loeschen.textContent = 'Löschen';
-    loeschen.addEventListener('click', async () => {
-      if (!confirm('Eintrag wirklich löschen?')) {
-        return;
-      }
-      await eintragLoeschen(eintrag.id);
-      await listeZeigen();
-    });
-
-    div.append(datum, text, bearbeiten, loeschen);
+    div.append(datum, text);
     listeAnzeige.append(div);
   }
 }

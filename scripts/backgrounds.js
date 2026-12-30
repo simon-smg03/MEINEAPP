@@ -17,3 +17,5 @@ export async function naechsterHintergrund() {
   await speichern('hintergrund', naechster);
   await hintergrundAnwenden();
 }
+
+
