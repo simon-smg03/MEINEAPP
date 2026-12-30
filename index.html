@@ -1,33 +1,38 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dankbarkeitsapp</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <main id="eingabe">
-  <button type="button" id="ueberspringen">✕</button>
-  <p id="zitat">Hier steht später ein Zitat.</p>
+    <button type="button" id="ueberspringen">✕</button>
+    <blockquote id="zitat"></blockquote>
 
-  <label for="ziel">Was möchtest du heute erreichen?</label>
-  <input type="text" id="ziel">
-  <p id="zielText" hidden></p>
-  <button type="button" id="zielButton">Ziel speichern</button>
+    <form id="zielForm">
+      <label for="ziel">Was möchtest du heute erreichen?</label>
+      <input type="text" id="ziel">
+      <p id="zielText"></p>
+      <button type="submit" id="zielButton">Ziel speichern</button>
+    </form>
 
-  <label for="dankbarkeit">Wofür bist du heute dankbar?</label>
-  <textarea id="dankbarkeit" rows="4"></textarea>
+    <form id="dankForm">
+      <label for="dankbarkeit">Wofür bist du heute dankbar?</label>
+      <textarea id="dankbarkeit" rows="4"></textarea>
+      <p id="hinweis"></p>
+      <button type="submit" id="speichern">Speichern</button>
+    </form>
 
-  <p id="hinweis"></p>
+    <button type="button" id="hintergrundWechseln">Hintergrund wechseln</button>
+  </main>
 
-  <button type="button" id="speichern">Speichern</button>
-</main>
-
-<section id="liste"></section>
-<section id="einstellungen" hidden></section>
-<script type="module" src="app.js"></script>
+  <section id="liste"></section>
+  <section id="einstellungen" hidden></section>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

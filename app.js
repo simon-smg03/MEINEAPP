@@ -1,24 +1,42 @@
 import { eintragHinzufuegen, alleEintraege, eintragLoeschen, eintragBearbeiten } from './scripts/gratitude.js';
 import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
+import { zufallsZitat } from "./scripts/quotes.js";
+import { hintergrundAnwenden, naechsterHintergrund } from "./scripts/backgrounds.js";
+
+// in bildschirmZeigen():
+// TODO 3: Zitat mit await holen
+// TODO 4: den Text mit textContent in #zitat schreiben
 
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
 const hinweisAnzeige = document.getElementById('hinweis');
-const speichernKnopf = document.getElementById('speichern');
+const dankbarkeitSpeichernButton = document.getElementById('speichern');
 const listeAnzeige = document.getElementById('liste');
 const zielButton = document.getElementById('zielButton');
 const zielFeld = document.getElementById('ziel');
 const zielText = document.getElementById('zielText');
+const hintergrundWechselnButton = document.getElementById('hintergrundWechseln');
+const dankForm = document.getElementById('dankForm');
+const zielForm = document.getElementById('zielForm');
 
-speichernKnopf.addEventListener('click', async () => {
+dankForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
   const ergebnis = await eintragHinzufuegen(dankbarkeitFeld.value);
   hinweisAnzeige.textContent = ergebnis.hinweis;
   if (ergebnis.ok) {
     dankbarkeitFeld.value = '';
     await listeZeigen();
+    dankbarkeitSpeichernButton.hidden = true;
+  }
+});
+dankbarkeitFeld.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault(); // 1. Verhindert den Zeilenumbruch in der Textarea
+    dankForm.requestSubmit(); // 2. Sendet das Formular ab
   }
 });
 
-zielButton.addEventListener("click", async () => {
+zielForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
   const ergebnis = await zielSpeichern(zielFeld.value);
   if (!ergebnis.ok) {
     hinweisAnzeige.textContent = ergebnis.hinweis;
@@ -75,9 +93,23 @@ async function zielAnzeigen() {
     zielText.textContent = ziel.text;
     zielText.hidden = false;
     zielFeld.hidden = true;
+    zielButton.hidden = true;
   } else {
     zielText.hidden = true;
     zielFeld.hidden = false;
+    zielButton.hidden = false;
   }
 }
 zielAnzeigen();
+
+async function bildschirmZeigen() {
+  await hintergrundAnwenden();
+  const zitat = await zufallsZitat();
+  const zitatElement = document.getElementById('zitat');
+  zitatElement.textContent = `${zitat.text} - ${zitat.autor}`;
+
+  hintergrundWechselnButton.addEventListener('click', async () => {
+      const hintergrund = await naechsterHintergrund();
+  });
+}
+bildschirmZeigen();

@@ -6,10 +6,18 @@
   display: none !important;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: system-ui, sans-serif;
-  background: lightblue;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  color:white;
 }
 
 #eingabe {
@@ -21,8 +29,7 @@ body {
   padding: 20px;
 }
 
-input, textarea, button
- {
+input, textarea, button {
   font: inherit;
   font-size: 16px;
   padding: 12px;
@@ -31,7 +38,8 @@ input, textarea, button
   background: rgb(255, 255, 255);
   color: rgb(0, 0, 0);
 }
-#speichern{
+
+#speichern {
   background: rgb(0, 0, 0);
   color: rgb(255, 255, 255);
 }

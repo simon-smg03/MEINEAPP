@@ -75,6 +75,7 @@ function abstand(a, b) {
 }
 
 function istAehnlich(a, b) {
+  if (String(a.match(/\d+/g)) !== String(b.match(/\d+/g))) return false;
   const laenge = Math.min(a.length, b.length);
   let erlaubt;
   if (a.length <= 4 || b.length <= 4) {
