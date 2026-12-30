@@ -1,7 +1,7 @@
 import { eintragHinzufuegen, alleEintraege } from './scripts/gratitude.js';
 import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
 import { zufallsZitat } from "./scripts/quotes.js";
-import { hintergrundAnwenden, naechsterHintergrund } from "./scripts/backgrounds.js";
+import { hintergrundAnwenden } from "./scripts/backgrounds.js";
 
 // in bildschirmZeigen():
 // TODO 3: Zitat mit await holen
@@ -14,7 +14,6 @@ const listeAnzeige = document.getElementById('liste');
 const zielButton = document.getElementById('zielButton');
 const zielFeld = document.getElementById('ziel');
 const zielText = document.getElementById('zielText');
-const hintergrundWechselnButton = document.getElementById('hintergrundWechseln');
 const dankForm = document.getElementById('dankForm');
 const zielForm = document.getElementById('zielForm');
 
@@ -26,7 +25,6 @@ dankForm.addEventListener('submit', async (event) => {
     dankbarkeitFeld.value = '';
     await listeZeigen();
     dankbarkeitSpeichernButton.hidden = true;
-    dankForm.hidden = true;
     dankbarkeitFeld.hidden = true;
   }
 });
@@ -55,16 +53,9 @@ async function listeZeigen() {
   const neuesteEintraege = eintraege.slice(0, 5);
 
   for (const eintrag of neuesteEintraege) {
-    const div = document.createElement('div');
-
-    const datum = document.createElement('p');
-    datum.textContent = new Date(eintrag.erstelltAm).toLocaleString('de-DE');
-
-    const text = document.createElement('p');
-    text.textContent = eintrag.text;
-
-    div.append(datum, text);
-    listeAnzeige.append(div);
+    const li = document.createElement('li');
+    li.textContent = eintrag.text;
+    listeAnzeige.appendChild(li);
   }
 }
 
@@ -89,10 +80,8 @@ async function bildschirmZeigen() {
   await hintergrundAnwenden();
   const zitat = await zufallsZitat();
   const zitatElement = document.getElementById('zitat');
-  zitatElement.textContent = `${zitat.text} - ${zitat.autor}`;
-
-  hintergrundWechselnButton.addEventListener('click', async () => {
-      const hintergrund = await naechsterHintergrund();
-  });
+  const zitatQuelleElement = document.getElementById('zitatQuelle');
+  zitatElement.textContent = `"${zitat.text}"`;
+  zitatQuelleElement.textContent = `— ${zitat.autor}`;
 }
 bildschirmZeigen();

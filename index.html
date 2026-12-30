@@ -1,49 +1,54 @@
 <!DOCTYPE html>
 <html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dankbarkeitsapp</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
 
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dankbarkeitsapp</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+    <main id="eingabe">
+      <button type="button" id="ueberspringen">✕</button>
+      <blockquote id="zitat"></blockquote>
+      <p id="zitatQuelle"></p>
 
-<body>
-  <main id="eingabe">
-    <button type="button" id="ueberspringen">✕</button>
-    <blockquote id="zitat"></blockquote>
+      <form id="zielForm">
+        <label for="ziel" class="unsichtbar">
+          Was möchtest du heute erreichen?
+        </label>
+        <input
+          type="text"
+          id="ziel"
+          placeholder="Was möchtest du heute erreichen?"
+        >
+        <p id="zielText"></p>
+        <button type="submit" id="zielButton">Ziel speichern</button>
+      </form>
 
-    <form id="zielForm">
-    <label for="ziel" class="unsichtbar">
-     Was möchtest du heute erreichen?
-    </label>
-    <input
-      type="text"
-     id="ziel"
-     placeholder="Was möchtest du heute erreichen?"
-   >
-    <p id="zielText"></p>
-    <button type="submit" id="zielButton">Ziel speichern</button>
-    </form>
+      <section class="karte">
+        <h2>Ich bin froh und dankbar für …</h2>
+        <ul id="liste"></ul>
+      </section>
 
-    <form id="dankForm">
-    <label for="dankbarkeit" class="unsichtbar">
-      Wofür bist du heute dankbar?
-    </label>
-    <textarea
-      id="dankbarkeit"
-      rows="4"
-      placeholder="Wofür bist du heute dankbar?"
-    ></textarea>
-    <p id="hinweis"></p>
-    <button type="submit" id="speichern">Speichern</button>
-    </form>
-    <button type="button" id="hintergrundWechseln">Hintergrund wechseln</button>
-  </main>
+      <form id="dankForm">
+        <label for="dankbarkeit" class="unsichtbar">
+          Wofür bist du heute dankbar?
+        </label>
+        <textarea
+          id="dankbarkeit"
+          rows="4"
+          placeholder="Wofür bist du heute dankbar?"
+        ></textarea>
+        <button type="submit" id="speichern">Speichern</button>
+      </form>
 
-  <section id="liste"></section>
-  <section id="einstellungen" hidden></section>
-  <script type="module" src="app.js"></script>
-</body>
+      <p id="hinweis"></p>
+    </main>
+
+    <section id="einstellungen" hidden></section>
+
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
