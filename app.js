@@ -12,6 +12,8 @@ const zielFeld = document.getElementById('ziel');
 const zielText = document.getElementById('zielText');
 const dankForm = document.getElementById('dankForm');
 const zielForm = document.getElementById('zielForm');
+const zielZeile = document.getElementById('zielZeile');
+const zielBearbeiten = document.getElementById('zielBearbeiten');
 
 dankForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -56,22 +58,27 @@ async function listeZeigen() {
   }
 }
 
-listeZeigen();
 async function zielAnzeigen() {
   const ziel = await zielVonHeute();
 
   if (ziel) {
     zielText.textContent = ziel.text;
-    zielText.hidden = false;
+    zielZeile.hidden = false;
     zielFeld.hidden = true;
     zielButton.hidden = true;
-    ziel
   } else {
-    zielText.hidden = true;
+    zielZeile.hidden = true;
     zielFeld.hidden = false;
     zielButton.hidden = false;
   }
 }
+zielBearbeiten.addEventListener('click', () => {
+  zielFeld.value = zielText.textContent; // altes Ziel ins Feld
+  zielZeile.hidden = true;               // Text und Stift weg
+  zielFeld.hidden = false;
+  zielButton.hidden = false;
+  zielFeld.focus();                      // Tastatur öffnen
+});
 zielAnzeigen();
 
 async function bildschirmZeigen() {
