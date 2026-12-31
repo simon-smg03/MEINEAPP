@@ -7,14 +7,15 @@
     <title>Dankbarkeitsapp</title>
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
 
+  <body>
+    <div id="hintergrund"></div>
     <main id="eingabe">
       <button type="button" id="ueberspringen">✕</button>
       <blockquote id="zitat"></blockquote>
       <p id="zitatQuelle"></p>
 
-      <form id="zielForm">
+      <form id="zielForm" class="karte">
         <label for="ziel" class="unsichtbar">
           Was möchtest du heute erreichen?
         </label>
@@ -28,8 +29,8 @@
       </form>
 
       <section class="karte">
-        <ul id="liste"></ul>
         <h2>„Ich bin froh und dankbar für …“</h2>
+        <ul id="liste"></ul>
       </section>
 
       <form id="dankForm">
@@ -38,7 +39,7 @@
         </label>
         <textarea
           id="dankbarkeit"
-          rows="4"
+          rows="1"
           placeholder="Wofür bist du heute dankbar?"
         ></textarea>
         <button type="submit" id="speichern">Speichern</button>
