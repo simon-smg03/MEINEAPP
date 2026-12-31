@@ -36,7 +36,9 @@ body {
   padding: 20px;
 }
 
-input, textarea, button {
+input,
+textarea,
+button {
   font: inherit;
   font-size: 18px;
   padding: 12px;
@@ -45,6 +47,7 @@ input, textarea, button {
   background: rgb(255, 255, 255);
   color: rgb(0, 0, 0);
 }
+
 .unsichtbar {
   position: absolute;
   width: 1px;
@@ -54,96 +57,8 @@ input, textarea, button {
   white-space: nowrap;
 }
 
-#ziel, #dankbarkeit {
-  border: none;
-  background: transparent;
-  color: #172b4d;
-  font-size: 18px;
-  text-align: center;
-  outline: none;
-}
-
+#ziel,
 #dankbarkeit {
-  resize: none;
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 999px;
-}
-
-#ziel::placeholder,
-
-#dankbarkeit::placeholder {
-  color: rgba(23, 43, 77, 0,5);
-}
-
-#speichern {
-  background: linear-gradient(135deg, #2878e8, #8845d8);
-  color: rgb(255, 255, 255);
-  border:none;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-#ueberspringen {
-  align-self: flex-start;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-html {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: system-ui, sans-serif;
-  background-color: #0b192c;
-  color: white;
-}
-
-#hintergrund {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-}
-
-#eingabe {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-input, textarea, button {
-  font: inherit;
-  font-size: 18px;
-  padding: 12px;
-  border: 1px solid rgb(0, 0, 0);
-  border-radius: 10px;
-  background: rgb(255, 255, 255);
-  color: rgb(0, 0, 0);
-}
-.unsichtbar {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-#ziel, #dankbarkeit {
   border: none;
   background: transparent;
   color: #172b4d;
@@ -159,15 +74,14 @@ input, textarea, button {
 }
 
 #ziel::placeholder,
-
 #dankbarkeit::placeholder {
-  color: rgba(23, 43, 77, 0,3);
+  color: rgba(23, 43, 77, 0.3);
 }
 
 #speichern {
   background: linear-gradient(135deg, #2878e8, #8845d8);
   color: rgb(255, 255, 255);
-  border:none;
+  border: none;
   border-radius: 999px;
   cursor: pointer;
 }
@@ -177,39 +91,43 @@ input, textarea, button {
 }
 
 .karte {
-   background: rgba(255, 255, 255, 0.3);
-   border-radius: 24px;
-   padding: 24px;
-   backdrop-filter: blur(12px);
-   -webkit-backdrop-filter: blur(12px);
-   color: #172b4d;
- }
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #172b4d;
+}
 
- #liste {
-   list-style: none;
-   padding-left: 0;
- }
+#liste {
+  list-style: none;
+  padding-left: 0;
+}
 
- #liste li + li {
-   border-top: 1px solid rgba(23, 43, 77, 0.2);
- }
+#liste li + li {
+  border-top: 1px solid rgba(23, 43, 77, 0.2);
+}
 
- #zitat, #zitatQuelle {
-   text-align: center;
-   margin: 12px auto;
- }
+#zitat,
+#zitatQuelle {
+  text-align: center;
+  margin: 12px auto;
+}
 
- @keyframes einblenden {
-   from {
+@keyframes einblenden {
+  from {
     opacity: 0;
-     transform: translateY(15px);
-   }
-   to {
-     opacity: 1;
-     transform: translateY(0);
-   }
- }
+    transform: translateY(15px);
+  }
 
- .karte, #dankbarkeit, #speichern {
-   animation: einblenden 0.8s ease-out both;
- }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.karte,
+#dankbarkeit,
+#speichern {
+  animation: einblenden 0.8s ease-out both;
+}
