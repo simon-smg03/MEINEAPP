@@ -128,3 +128,18 @@ input::placeholder, textarea::placeholder { color: rgba(23, 43, 77, 0.55); }
   justify-content: space-between;
   gap: 10px;
 }
+/* Näher an der Vorlage */
+#eingabe { padding-top: 48px; }
+#zitat { margin: 0 16px; }
+#zitatQuelle { margin: -6px 0 90px; font-size: 15px; }
+.karte h2 { font-size: 17px; font-weight: 500; }
+#zielForm { padding: 10px 16px; }
+#ziel { padding: 8px 0; }
+.ziel-anzeige p { margin: 8px 0; }
+#dankbarkeit { text-align: left; }
+
+/* Fehlermeldung */
+.fehler { width: 100%; margin: 0; font-size: 14px; text-align: center; }
+#zielHinweis { order: -1; color: #a4161a; }
+#dankHinweis { color: #ffe0e0; text-shadow: 0 1px 4px #000; }
+#ziel.rot, .feld.rot { background: rgba(255, 150, 150, 0.85); }

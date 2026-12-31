@@ -25,7 +25,7 @@ export async function eintragHinzufuegen(text) {
 
   // Aufruf OHNE eigeneId
   if (istDoppelt(bereinigerText, eintraege)) {
-    return { ok: false, hinweis: "Dieser Eintrag existiert bereits." };
+    return { ok: false, hinweis: "Diesen Eintrag gibt es bereits." };
   }
 
   const neuerEintrag = {

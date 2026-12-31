@@ -4,8 +4,9 @@ import { zufallsZitat } from "./scripts/quotes.js";
 import { hintergrundAnwenden } from "./scripts/backgrounds.js";
 
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
-const hinweisAnzeige = document.getElementById('hinweis');
-const dankbarkeitSpeichernButton = document.getElementById('speichern');
+const dankHinweis = document.getElementById('dankHinweis');
+const zielHinweis = document.getElementById('zielHinweis');
+const dankFeld = document.querySelector('.feld');
 const listeAnzeige = document.getElementById('liste');
 const zielButton = document.getElementById('zielButton');
 const zielFeld = document.getElementById('ziel');
@@ -14,18 +15,31 @@ const dankForm = document.getElementById('dankForm');
 const zielForm = document.getElementById('zielForm');
 const zielZeile = document.getElementById('zielZeile');
 const zielBearbeiten = document.getElementById('zielBearbeiten');
+const timer = new Map();
+
+function fehlerAus(feld, hinweis) {
+  feld.classList.remove('rot');
+  hinweis.hidden = true;
+}
+
+function fehlerZeigen(feld, hinweis, text) {
+  clearTimeout(timer.get(hinweis)); // alten Timer stoppen
+  feld.classList.add('rot');
+  hinweis.textContent = text;
+  hinweis.hidden = false;
+  timer.set(hinweis, setTimeout(() => fehlerAus(feld, hinweis), 3000));
+}
 
 dankForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const ergebnis = await eintragHinzufuegen(dankbarkeitFeld.value);
-  hinweisAnzeige.textContent = ergebnis.hinweis;
-  if (ergebnis.ok) {
-    dankbarkeitFeld.value = '';
-    await listeZeigen();
-    dankbarkeitSpeichernButton.hidden = true;
-    dankbarkeitFeld.hidden = true;
-    dankForm.hidden = true;
+  if (!ergebnis.ok) {
+    fehlerZeigen(dankFeld, dankHinweis, ergebnis.hinweis);
+    return;
   }
+  dankbarkeitFeld.value = '';
+  await listeZeigen();
+  dankForm.hidden = true;
 });
 dankbarkeitFeld.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && !event.shiftKey) {
@@ -38,10 +52,10 @@ zielForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const ergebnis = await zielSpeichern(zielFeld.value);
   if (!ergebnis.ok) {
-    hinweisAnzeige.textContent = ergebnis.hinweis;
+    fehlerZeigen(zielFeld, zielHinweis, ergebnis.hinweis);
     return;
   }
-  hinweisAnzeige.textContent = "";
+  fehlerAus(zielFeld, zielHinweis);
   await zielAnzeigen();
 });
 
@@ -57,6 +71,7 @@ async function listeZeigen() {
     listeAnzeige.appendChild(li);
   }
 }
+listeZeigen();
 
 async function zielAnzeigen() {
   const ziel = await zielVonHeute();
@@ -73,11 +88,11 @@ async function zielAnzeigen() {
   }
 }
 zielBearbeiten.addEventListener('click', () => {
-  zielFeld.value = zielText.textContent; // altes Ziel ins Feld
-  zielZeile.hidden = true;               // Text und Stift weg
+  zielFeld.value = zielText.textContent;
+  zielZeile.hidden = true;               
   zielFeld.hidden = false;
   zielButton.hidden = false;
-  zielFeld.focus();                      // Tastatur öffnen
+  zielFeld.focus();                    
 });
 zielAnzeigen();
 

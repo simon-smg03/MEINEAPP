@@ -31,6 +31,7 @@
   <input
     type="text"
     id="ziel"
+    enterkeyhint="done"
     placeholder="Dein Ziel"
   >
 
@@ -56,10 +57,10 @@
     </button>
   </div>
 
-  <button type="submit" id="zielButton">
+  <button type="submit" id="zielButton" class="unsichtbar">
     Ziel speichern
   </button>
-
+  <button type="submit" id="zielButton" class="unsichtbar"></button>
   </form>
 
       <section class="karte">
@@ -77,6 +78,9 @@
           Wofür bist du dankbar?
         </label>
         <div class="feld">
+          <p class="fehler" id="dankHinweis" role="alert" hidden></p>
+        </div>
+        <div class="feld">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 20l4-1L19 8l-3-3L5 16z"/>
           </svg>
@@ -93,8 +97,6 @@
           Speichern
         </button>
       </form>
-
-      <p id="hinweis"></p>
     </main>
 
     <section id="einstellungen" hidden></section>
