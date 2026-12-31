@@ -16,33 +16,82 @@
       <p id="zitatQuelle"></p>
 
       <form id="zielForm" class="karte">
-        <label for="ziel" class="unsichtbar">
-          Was möchtest du heute erreichen?
-        </label>
-        <input
-          type="text"
-          id="ziel"
-          placeholder="Was möchtest du heute erreichen?"
-        >
-        <p id="zielText"></p>
-        <button type="submit" id="zielButton">Ziel speichern</button>
-      </form>
+
+  <svg class="icon" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <circle cx="12" cy="12" r="4"/>
+  </svg>
+
+  <label for="ziel" class="unsichtbar">
+    Was ist dein Ziel für heute?
+  </label>
+
+  <input
+    type="text"
+    id="ziel"
+    placeholder="Was ist dein Ziel für heute?"
+  >
+
+  <div class="ziel-anzeige">
+    <p id="zielText"></p>
+
+    <!-- Tagesziel bearbeiten -->
+    <button
+      type="button"
+      id="zielBearbeiten"
+      aria-label="Ziel bearbeiten"
+    >
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2.5"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+      </svg>
+    </button>
+  </div>
+
+  <button type="submit" id="zielButton">
+    Ziel speichern
+  </button>
+
+  </form>
 
       <section class="karte">
-        <h2>„Ich bin froh und dankbar für …“</h2>
+        <h2>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>
+          </svg>
+          Ich bin froh und dankbar für …
+        </h2>
         <ul id="liste"></ul>
       </section>
 
       <form id="dankForm">
         <label for="dankbarkeit" class="unsichtbar">
-          Wofür bist du heute dankbar?
+          Wofür bist du dankbar?
         </label>
-        <textarea
-          id="dankbarkeit"
-          rows="1"
-          placeholder="Wofür bist du heute dankbar?"
-        ></textarea>
-        <button type="submit" id="speichern">Speichern</button>
+        <div class="feld">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 20l4-1L19 8l-3-3L5 16z"/>
+          </svg>
+          <textarea
+           id="dankbarkeit"
+            rows="1"
+            placeholder="Wofür bist du dankbar?"
+          ></textarea>
+        </div>
+        <button type="submit" id="speichern">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 4h12v16l-6-4-6 4z"/>
+          </svg>
+          Speichern
+        </button>
       </form>
 
       <p id="hinweis"></p>

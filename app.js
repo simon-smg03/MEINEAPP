@@ -22,6 +22,7 @@ dankForm.addEventListener('submit', async (event) => {
     await listeZeigen();
     dankbarkeitSpeichernButton.hidden = true;
     dankbarkeitFeld.hidden = true;
+    dankForm.hidden = true;
   }
 });
 dankbarkeitFeld.addEventListener('keydown', (event) => {
@@ -64,6 +65,7 @@ async function zielAnzeigen() {
     zielText.hidden = false;
     zielFeld.hidden = true;
     zielButton.hidden = true;
+    ziel
   } else {
     zielText.hidden = true;
     zielFeld.hidden = false;
@@ -77,7 +79,7 @@ async function bildschirmZeigen() {
   const zitat = await zufallsZitat();
   const zitatElement = document.getElementById('zitat');
   const zitatQuelleElement = document.getElementById('zitatQuelle');
-  zitatElement.textContent = `"${zitat.text}"`;
+  zitatElement.textContent = `„${zitat.text}“`;
   zitatQuelleElement.textContent = `— ${zitat.autor}`;
 }
 bildschirmZeigen();
