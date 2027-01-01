@@ -15,7 +15,7 @@
       <blockquote id="zitat"></blockquote>
       <p id="zitatQuelle"></p>
 
-      <form id="zielForm" class="karte">
+  <form id="zielForm" class="karte">
 
   <svg class="icon" viewBox="0 0 24 24"
        fill="none" stroke="currentColor"
@@ -76,7 +76,6 @@
         <label for="dankbarkeit" class="unsichtbar">
           Wofür bist du dankbar?
         </label>
-        <p class="fehler" id="dankHinweis" role="alert" hidden></p>
         <div class="feld">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 20l4-1L19 8l-3-3L5 16z"/>
@@ -87,7 +86,9 @@
             placeholder="Wofür bist du dankbar?"
           ></textarea>
         </div>
-        <p class="fehler" id="zielHinweis" role="alert" ></p>
+
+        <p class="fehler" id="dankHinweis" role="alert"></p>
+
         <button type="submit" id="speichern">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 4h12v16l-6-4-6 4z"/>
@@ -95,6 +96,7 @@
           <span id="speichernText">Speichern</span>
         </button>
       </form>
+      <p class="fehler" id="zielHinweis" role="alert" ></p>
     </main>
 
     <section id="einstellungen" hidden></section>

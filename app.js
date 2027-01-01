@@ -19,19 +19,6 @@ const speichernButton = document.getElementById('speichern');
 const speichernText = document.getElementById('speichernText');
 
 
-function fehlerAus(feld, hinweis) {
-  feld.classList.remove('rot');
-  hinweis.hidden = true;
-}
-
-function fehlerZeigen(feld, hinweis, text) {
-  clearTimeout(timer.get(hinweis)); // alten Timer stoppen
-  feld.classList.add('rot');
-  hinweis.textContent = text;
-  hinweis.hidden = false;
-  timer.set(hinweis, setTimeout(() => fehlerAus(feld, hinweis), 3000));
-}
-
 dankForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const ergebnis = await eintragHinzufuegen(dankbarkeitFeld.value);
@@ -53,9 +40,7 @@ dankbarkeitFeld.addEventListener('keydown', (event) => {
 });
 
 dankbarkeitFeld.addEventListener('input', () => {
-  speichernButton.textContent = 'Speichern';
-  speichernButton.disabled = false;
-  speichernButton.classList.remove('gespeichert');
+  buttonZustand(false);
 });
 
 
