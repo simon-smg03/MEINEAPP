@@ -17,6 +17,11 @@ const zielZeile = document.getElementById('zielZeile');
 const zielBearbeiten = document.getElementById('zielBearbeiten');
 const speichernButton = document.getElementById('speichern');
 const speichernText = document.getElementById('speichernText');
+const HALTEDAUER = 2500;
+const weiterButton = document.getElementById('weiter');
+let dankGespeichert = false;
+let zielGespeichert = false;
+let timer;
 
 
 dankForm.addEventListener('submit', async (event) => {
@@ -30,6 +35,7 @@ dankForm.addEventListener('submit', async (event) => {
   await listeZeigen();
   fehlerAus(dankFeld, dankHinweis);
   buttonZustand(true);
+  dankGespeichert = true;
 });
 
 dankbarkeitFeld.addEventListener('keydown', (event) => {
@@ -78,10 +84,12 @@ async function zielAnzeigen() {
     zielZeile.hidden = false;
     zielFeld.hidden = true;
     zielButton.hidden = true;
+    zielGespeichert = true;
   } else {
     zielZeile.hidden = true;
     zielFeld.hidden = false;
     zielButton.hidden = false;
+    zielGespeichert = false;
   }
 }
 zielBearbeiten.addEventListener('click', () => {
@@ -118,3 +126,35 @@ function buttonZustand(gespeichert) {
   speichernButton.classList.toggle('gespeichert', gespeichert);
   speichernText.textContent = gespeichert ? 'Gespeichert' : 'Speichern';
 }
+
+function allesGespeichert() {
+  return dankGespeichert && zielGespeichert;
+}
+
+function weiter() {
+  weiterButton.textContent = 'Weiter geklickt';
+}
+
+weiterButton.addEventListener('pointerdown', () => {
+  if (allesGespeichert()) return;
+  weiterButton.classList.add('haelt');
+  timer = setTimeout(() => {
+    weiterButton.classList.remove('haelt');
+    weiter();
+  }, HALTEDAUER);
+});
+
+function haltenAbbrechen() {
+  clearTimeout(timer);
+  weiterButton.classList.remove('haelt');
+}
+
+weiterButton.addEventListener('pointerup', haltenAbbrechen);
+weiterButton.addEventListener('pointercancel', haltenAbbrechen);
+weiterButton.addEventListener('pointerleave', haltenAbbrechen);
+
+weiterButton.addEventListener('click', () => {
+  if (allesGespeichert()) {
+    weiter();
+  }
+});
