@@ -75,8 +75,8 @@ function abstand(a, b) {
 }
 
 function istAehnlich(a, b) {
-  const normA = normalisiereText(a);
-  const normB = normalisiereText(b);
+  const normA = normalisieren(a);
+  const normB = normalisieren(b);
 
   if (!normA || !normB) return false;
   if (normA === normB) return true;
@@ -105,7 +105,7 @@ function istWortAehnlich(a, b) {
 
   if (Math.abs(a.length - b.length) > maxAbweichung) return false;
 
-  return levenshteinDistanz(a, b) <= maxAbweichung;
+  return abstand(a, b) <= maxAbweichung;
 }
 
 

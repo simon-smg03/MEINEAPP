@@ -141,18 +141,16 @@ function buttonZustand(gespeichert) {
   speichernText.textContent = gespeichert ? 'Gespeichert' : 'Speichern';
 }
 
-function allesGespeichert() {
-  dankGespeichert = false;
-  buttonZustand(false);
+function allesGespeichert() { 
   return dankGespeichert && zielGespeichert;
 }
 
-function weiter() {
-  if (zielApp) return;
+async function weiter() {
+  if (!zielApp) return;
   dankGespeichert = false;
   buttonZustand(false);
 
-  const minuten = Math.max(1, Number(laden('pause', 10)) || 10);
+  const minuten = Math.max(1, Number(await laden('pause', 10)) || 10);
   const zielUrl = encodeURIComponent(zielApp.url);
   const link = `shortcuts://x-callback-url/run-shortcut?name=Pause&input=text&text=${minuten}&x-success=${zielUrl}`;
   
