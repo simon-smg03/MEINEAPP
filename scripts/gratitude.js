@@ -75,18 +75,39 @@ function abstand(a, b) {
 }
 
 function istAehnlich(a, b) {
-  if (String(a.match(/\d+/g)) !== String(b.match(/\d+/g))) return false;
-  const laenge = Math.min(a.length, b.length);
-  let erlaubt;
-  if (a.length <= 4 || b.length <= 4) {
-    erlaubt = 0;
-  } else if (laenge <= 8) {
-    erlaubt = 1;
-  } else {
-    erlaubt = 2;
+  const normA = normalisiereText(a);
+  const normB = normalisiereText(b);
+
+  if (!normA || !normB) return false;
+  if (normA === normB) return true;
+
+  // Zahlenprüfung behalten: unterschiedliche Zahlen -> kein Duplikat
+  const zahlenA = normA.match(/\d+/g) || [];
+  const zahlenB = normB.match(/\d+/g) || [];
+  if (zahlenA.length !== zahlenB.length) return false;
+  for (let i = 0; i < zahlenA.length; i++) {
+    if (zahlenA[i] !== zahlenB[i]) return false;
   }
-  return abstand(a, b) <= erlaubt;
+
+  const woerterA = normA.split(/\s+/).filter(Boolean);
+  const woerterB = normB.split(/\s+/).filter(Boolean);
+
+  if (woerterA.length !== woerterB.length) return false;
+
+  return woerterA.every((wortA, i) => istWortAehnlich(wortA, woerterB[i]));
 }
+
+function istWortAehnlich(a, b) {
+  if (a === b) return true;
+
+  const maxLen = Math.max(a.length, b.length);
+  const maxAbweichung = maxLen <= 4 ? 0 : maxLen <= 8 ? 1 : 2;
+
+  if (Math.abs(a.length - b.length) > maxAbweichung) return false;
+
+  return levenshteinDistanz(a, b) <= maxAbweichung;
+}
+
 
 export async function eintragLoeschen(id) {
   const eintraege = await laden('eintraege', []);

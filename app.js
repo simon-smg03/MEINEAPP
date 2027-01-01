@@ -128,6 +128,8 @@ function buttonZustand(gespeichert) {
 }
 
 function allesGespeichert() {
+  dankGespeichert = false;
+  buttonZustand(false);
   return dankGespeichert && zielGespeichert;
 }
 
@@ -156,5 +158,12 @@ weiterButton.addEventListener('pointerleave', haltenAbbrechen);
 weiterButton.addEventListener('click', () => {
   if (allesGespeichert()) {
     weiter();
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+   zielAnzeigen();
+   listeZeigen();
   }
 });
