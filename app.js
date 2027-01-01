@@ -2,6 +2,7 @@ import { eintragHinzufuegen, alleEintraege } from './scripts/gratitude.js';
 import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
 import { zufallsZitat } from "./scripts/quotes.js";
 import { hintergrundAnwenden } from "./scripts/backgrounds.js";
+import { laden } from './scripts/storage.js';
 
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
 const dankHinweis = document.getElementById('dankHinweis');
@@ -159,6 +160,7 @@ async function weiter() {
 
 weiterButton.addEventListener('pointerdown', () => {
   if (allesGespeichert()) return;
+  clearTimeout(timer);
   weiterButton.classList.add('haelt');
   timer = setTimeout(() => {
     weiterButton.classList.remove('haelt');
