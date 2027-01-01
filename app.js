@@ -139,10 +139,6 @@ async function einstellungenLaden() {
 }
 einstellungenLaden();
 
-async function einstellungenLaden() {
-  pauseFeld.value = await laden('pause', 10);
-}
-einstellungenLaden();
 verwaltungZeigen();
 
 pauseFeld.addEventListener('change', async () => {
