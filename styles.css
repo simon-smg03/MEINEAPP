@@ -182,5 +182,5 @@ input::placeholder, textarea::placeholder { color: rgba(23, 43, 77, 0.55); }
 
 #weiter.haelt {
   background-size: 100% 100%;
-  transition: background-size 1.5s linear;
+  transition: background-size 2.5s linear;
 }
