@@ -19,9 +19,23 @@ const speichernButton = document.getElementById('speichern');
 const speichernText = document.getElementById('speichernText');
 const HALTEDAUER = 2500;
 const weiterButton = document.getElementById('weiter');
+const ZIELE = {
+  instagram: { name: "Instagram", url: "instagram://" },
+  whatsapp: { name: "WhatsApp", url: "whatsapp://" },
+}
+const schluessel = new URLSearchParams(window.location.search).get('ziel');
+const zielApp = schluessel && Object.hasOwn(ZIELE, schluessel) ? ZIELE[schluessel] : null;
+
+if (zielApp) {
+  weiterButton.textContent = `Weiter zu ${zielApp.name}`;
+} else {
+  weiterButton.hidden = true;
+}
+
 let dankGespeichert = false;
 let zielGespeichert = false;
 let timer;
+
 
 
 dankForm.addEventListener('submit', async (event) => {
@@ -134,7 +148,15 @@ function allesGespeichert() {
 }
 
 function weiter() {
-  weiterButton.textContent = 'Weiter geklickt';
+  if (zielApp) return;
+  dankGespeichert = false;
+  buttonZustand(false);
+
+  const minuten = Math.max(1, Number(laden('pause', 10)) || 10);
+  const zielUrl = encodeURIComponent(zielApp.url);
+  const link = `shortcuts://x-callback-url/run-shortcut?name=Pause&input=text&text=${minuten}&x-success=${zielUrl}`;
+  
+  location.href = link;
 }
 
 weiterButton.addEventListener('pointerdown', () => {
