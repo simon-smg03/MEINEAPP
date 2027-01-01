@@ -10,7 +10,7 @@
 
   <body>
     <div id="hintergrund"></div>
-    <main id="eingabe">
+    <main id="eingabe" hidden>
       <blockquote id="zitat"></blockquote>
       <p id="zitatQuelle"></p>
 
@@ -99,7 +99,25 @@
       <button type="button" id="weiter">Weiter zu Instagram</button>
     </main>
 
-    <section id="einstellungen" hidden></section>
+  <main id="app" hidden>
+  <nav>
+    <button type="button" data-seite="eintraege">Einträge</button>
+    <button type="button" data-seite="zitate">Zitate</button>
+    <button type="button" data-seite="aussehen">Aussehen</button>
+    <button type="button" data-seite="einstellungen">Einstellungen</button>
+    <button type="button" data-seite="tutorial">Tutorial</button>
+  </nav>
+  <section id="eintraege" class="seite">
+    <ul id="alleEintraege"></ul>
+  </section>
+  <section id="zitate" class="seite" hidden></section>
+  <section id="aussehen" class="seite" hidden></section>
+  <section id="einstellungen" class="seite" hidden>
+    <label for="pauseInput">Pausendauer (in Minuten):</label>
+    <input type="number" id="pauseInput" min="1">
+  </section>
+  <section id="tutorial" class="seite" hidden></section>
+  </main>
 
     <script type="module" src="app.js"></script>
   </body>

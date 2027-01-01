@@ -2,7 +2,14 @@ import { eintragHinzufuegen, alleEintraege } from './scripts/gratitude.js';
 import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
 import { zufallsZitat } from "./scripts/quotes.js";
 import { hintergrundAnwenden } from "./scripts/backgrounds.js";
-import { laden } from './scripts/storage.js';
+import { laden, speichern } from './scripts/storage.js';
+
+const eingabeMain = document.getElementById('eingabe');
+const appMain = document.getElementById('app');
+const navButtons = document.querySelectorAll('#app nav button');
+const seiten = document.querySelectorAll('#app .seite');
+const alleEintraegeListe = document.getElementById('alleEintraege');
+const pauseFeld = document.getElementById('pause');
 
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
 const dankHinweis = document.getElementById('dankHinweis');
@@ -28,8 +35,10 @@ const schluessel = new URLSearchParams(window.location.search).get('ziel');
 const zielApp = schluessel && Object.hasOwn(ZIELE, schluessel) ? ZIELE[schluessel] : null;
 
 if (zielApp) {
+  eingabeMain.hidden = false;
   weiterButton.textContent = `Weiter zu ${zielApp.name}`;
 } else {
+  appMain.hidden = false;
   weiterButton.hidden = true;
 }
 
@@ -80,13 +89,19 @@ zielForm.addEventListener("submit", async (event) => {
 async function listeZeigen() {
   const eintraege = await alleEintraege();
   listeAnzeige.replaceChildren();
-
+  alleEintraegeListe.replaceChildren();
   const neuesteEintraege = eintraege.slice(0, 5);
 
   for (const eintrag of neuesteEintraege) {
     const li = document.createElement('li');
     li.textContent = eintrag.text;
     listeAnzeige.appendChild(li);
+  }
+
+  for (const eintrag of eintraege) {
+    const li = document.createElement('li');
+    li.textContent = eintrag.text;
+    alleEintraegeListe.appendChild(li);
   }
 }
 listeZeigen();
@@ -125,6 +140,18 @@ async function bildschirmZeigen() {
   zitatQuelleElement.textContent = `— ${zitat.autor}`;
 }
 bildschirmZeigen();
+
+async function einstellungenLaden() {
+  pauseFeld.value = await laden('pause', 10);
+}
+einstellungenLaden();
+
+pauseFeld.addEventListener('change', async () => {
+  const dauer = Math.max(1, Number(pauseFeld.value) || 1);
+  pauseFeld.value = dauer;
+  await speichern('pause', dauer);
+});
+
 
 function fehlerAus(feld, hinweis) {
   feld.classList.remove('rot');
@@ -183,9 +210,22 @@ weiterButton.addEventListener('click', () => {
   }
 });
 
+function seiteZeigen(name) {
+  for (const seite of seiten) {
+    seite.hidden = seite.id !== name;
+  } 
+}
+
+for (const button of navButtons) {
+  button.addEventListener('click', () => {
+    seiteZeigen(button.dataset.seite);
+  });
+}
+
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
    zielAnzeigen();
    listeZeigen();
   }
 });
+
