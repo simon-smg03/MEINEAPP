@@ -3,13 +3,13 @@ import { zielSpeichern, zielVonHeute } from './scripts/goals.js';
 import { zufallsZitat } from "./scripts/quotes.js";
 import { hintergrundAnwenden } from "./scripts/backgrounds.js";
 import { laden, speichern } from './scripts/storage.js';
+import { verwaltungZeigen } from './scripts/verwaltung.js';
 
 const eingabeMain = document.getElementById('eingabe');
 const appMain = document.getElementById('app');
 const navButtons = document.querySelectorAll('#app nav button');
 const seiten = document.querySelectorAll('#app .seite');
-const alleEintraegeListe = document.getElementById('alleEintraege');
-const pauseFeld = document.getElementById('pause');
+const pauseFeld = document.getElementById('pauseInput');
 
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
 const dankHinweis = document.getElementById('dankHinweis');
@@ -89,19 +89,12 @@ zielForm.addEventListener("submit", async (event) => {
 async function listeZeigen() {
   const eintraege = await alleEintraege();
   listeAnzeige.replaceChildren();
-  alleEintraegeListe.replaceChildren();
-  const neuesteEintraege = eintraege.slice(0, 5);
 
+  const neuesteEintraege = eintraege.slice(0, 5);
   for (const eintrag of neuesteEintraege) {
     const li = document.createElement('li');
     li.textContent = eintrag.text;
     listeAnzeige.appendChild(li);
-  }
-
-  for (const eintrag of eintraege) {
-    const li = document.createElement('li');
-    li.textContent = eintrag.text;
-    alleEintraegeListe.appendChild(li);
   }
 }
 listeZeigen();
@@ -145,6 +138,12 @@ async function einstellungenLaden() {
   pauseFeld.value = await laden('pause', 10);
 }
 einstellungenLaden();
+
+async function einstellungenLaden() {
+  pauseFeld.value = await laden('pause', 10);
+}
+einstellungenLaden();
+verwaltungZeigen();
 
 pauseFeld.addEventListener('change', async () => {
   const dauer = Math.max(1, Number(pauseFeld.value) || 1);
@@ -226,6 +225,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
    zielAnzeigen();
    listeZeigen();
+   verwaltungZeigen();
   }
 });
 
