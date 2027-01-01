@@ -15,7 +15,9 @@ const dankForm = document.getElementById('dankForm');
 const zielForm = document.getElementById('zielForm');
 const zielZeile = document.getElementById('zielZeile');
 const zielBearbeiten = document.getElementById('zielBearbeiten');
-const timer = new Map();
+const speichernButton = document.getElementById('speichern');
+const speichernText = document.getElementById('speichernText');
+
 
 function fehlerAus(feld, hinweis) {
   feld.classList.remove('rot');
@@ -39,8 +41,10 @@ dankForm.addEventListener('submit', async (event) => {
   }
   dankbarkeitFeld.value = '';
   await listeZeigen();
-  document.getElementById('speichern').hidden = true;
+  fehlerAus(dankFeld, dankHinweis);
+  buttonZustand(true);
 });
+
 dankbarkeitFeld.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && !event.shiftKey) {
     event.preventDefault(); // 1. Verhindert den Zeilenumbruch in der Textarea
@@ -48,14 +52,22 @@ dankbarkeitFeld.addEventListener('keydown', (event) => {
   }
 });
 
+dankbarkeitFeld.addEventListener('input', () => {
+  speichernButton.textContent = 'Speichern';
+  speichernButton.disabled = false;
+  speichernButton.classList.remove('gespeichert');
+});
+
+
+
 zielForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const ergebnis = await zielSpeichern(zielFeld.value);
   if (!ergebnis.ok) {
-    fehlerZeigen(zielFeld, zielHinweis, ergebnis.hinweis);
+    fehlerZeigen(zielForm, zielHinweis, ergebnis.hinweis);
     return;
   }
-  fehlerAus(zielFeld, zielHinweis);
+  fehlerAus(zielForm, zielHinweis);
   await zielAnzeigen();
 });
 
@@ -105,3 +117,19 @@ async function bildschirmZeigen() {
   zitatQuelleElement.textContent = `— ${zitat.autor}`;
 }
 bildschirmZeigen();
+
+function fehlerAus(feld, hinweis) {
+  feld.classList.remove('rot');
+  hinweis.classList.remove('sichtbar');
+}
+
+function fehlerZeigen(feld, hinweis, text) {
+  feld.classList.add('rot');
+  hinweis.textContent = text;
+  hinweis.classList.add('sichtbar');
+}
+
+function buttonZustand(gespeichert) {
+  speichernButton.classList.toggle('gespeichert', gespeichert);
+  speichernText.textContent = gespeichert ? 'Gespeichert' : 'Speichern';
+}

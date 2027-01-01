@@ -60,7 +60,6 @@
   <button type="submit" id="zielButton" class="unsichtbar">
     Ziel speichern
   </button>
-  <p class="fehler" id="zielHinweis" role="alert" hidden></p>
   </form>
 
       <section class="karte">
@@ -88,11 +87,12 @@
             placeholder="Wofür bist du dankbar?"
           ></textarea>
         </div>
+        <p class="fehler" id="zielHinweis" role="alert" ></p>
         <button type="submit" id="speichern">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 4h12v16l-6-4-6 4z"/>
           </svg>
-          Speichern
+          <span id="speichernText">Speichern</span>
         </button>
       </form>
     </main>
