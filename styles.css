@@ -60,14 +60,13 @@ input, textarea, button {
 }
 
 #liste { list-style: none; margin: 8px 0 0; padding: 0; }
-#liste li { display: flex; justify-content: space-between; padding: 10px 0; }
+#liste li { display: flex; justify-content: space-between; padding: 10px 0; gap: 10px; overflow-wrap: anywhere; }
 #liste li::after { content: "›"; }
 #liste li + li { border-top: 1px solid rgba(23, 43, 77, 0.2); }
 
 #zielForm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 #ziel { flex: 1; min-width: 0; background: transparent; }
 #zielText { flex: 1; margin: 0; }
-#zielButton { width: 100%; }
 #zielBearbeiten { background: transparent; padding: 4px; }
 
 #dankForm { display: flex; flex-direction: column; gap: 10px; }
@@ -131,7 +130,7 @@ input::placeholder, textarea::placeholder { color: rgba(23, 43, 77, 0.55); }
 /* Näher an der Vorlage */
 #eingabe { padding-top: 48px; }
 #zitat { margin: 0 16px; }
-#zitatQuelle { margin: -6px 0 90px; font-size: 15px; }
+#zitatQuelle {margin: -6px 0 clamp(16px, 8vh, 90px);}
 .karte h2 { font-size: 17px; font-weight: 500; }
 #zielForm { padding: 10px 16px; }
 #ziel { padding: 8px 0; }

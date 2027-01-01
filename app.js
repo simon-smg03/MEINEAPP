@@ -39,7 +39,7 @@ dankForm.addEventListener('submit', async (event) => {
   }
   dankbarkeitFeld.value = '';
   await listeZeigen();
-  dankForm.hidden = true;
+  document.getElementById('speichern').hidden = true;
 });
 dankbarkeitFeld.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && !event.shiftKey) {
