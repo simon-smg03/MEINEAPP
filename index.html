@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dankbarkeitsapp</title>
+    <title>ThankASec</title>
     <link rel="stylesheet" href="styles.css">
   </head>
 
@@ -98,6 +98,84 @@
       </form>
       <button type="button" id="weiter">Weiter zu Instagram</button>
     </main>
+
+
+  <main id="app" hiddden>
+
+
+
+  <main id="app" hidden>
+  <button type="button" id="zurueck" data-seite="start" hidden>‹ Zurück</button>
+
+  <section id="start" class="seite">
+    <h1>ThankASec</h1>
+    <p id="slogan"></p>
+
+    <div class="zitatkarte">
+      <blockquote id="startZitat"></blockquote>
+      <p id="startZitatQuelle"></p>
+      <div class="herzlinie" aria-hidden="true">
+        <svg viewBox="0 0 300 35"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+
+              <path
+                d="M5 18 H112
+                   C120 18 123 12 130 18
+                   L143 27
+                   L150 5
+                   L157 27
+                   L170 18
+                   C177 12 180 18 188 18
+                   H295"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+            </svg>
+      </div>
+    </div>
+
+    <nav>
+      <button type="button" class="navkarte" data-seite="eintraege">
+        <svg class="icon" viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true">
+
+              <path d="M8 6h13"/>
+              <path d="M8 12h13"/>
+              <path d="M8 18h13"/>
+              <path d="M3 6h.01"/>
+              <path d="M3 12h.01"/>
+              <path d="M3 18h.01"/>
+
+            </svg>
+        <span class="navtext">
+          <strong>Einträge</strong>
+          <small>Deine Dankbarkeitseinträge</small>
+        </span>
+        <svg class="pfeil" viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+      </button>
+      <!-- TODO: Zitate, Design, Rückblick, Einstellungen -->
+    </nav>
+  </section>
+
+  <!-- deine Unterseiten, jetzt ALLE mit hidden -->
+  </main>
+
+
+
 
   <main id="app" hidden>
   <nav>

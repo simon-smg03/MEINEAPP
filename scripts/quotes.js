@@ -9,6 +9,7 @@ const zitate = [
   { text: "Alles, was wir sind, ist das Ergebnis dessen, was wir gedacht haben.", autor: "Buddha" },
   { text: "Die beste Zeit, einen Baum zu pflanzen, war vor zwanzig Jahren. Die zweitbeste Zeit ist jetzt.", autor: "Chinesisches Sprichwort" },
   { text: "Glaub, du kannst und du bist auf halbem Weg.", autor: "Theodore Roosevelt" },
+  { text: "Ein Mann fragte: Warum verlassen mich alle Menschen? Da sprach Gott: Manche Menschen sollten dich nur bis zu einem bestimmten Zeitpunkt in deinem Leben begleiten, nicht den ganzen Weg.", autor: "Unbekannt" },
 ];
 
 export async function zufallsZitat() {
