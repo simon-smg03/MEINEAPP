@@ -44,6 +44,7 @@ if (zielApp) {
 
 let dankGespeichert = false;
 let zielGespeichert = false;
+let zielWirdBearbeitet = false;
 let timer;
 
 
@@ -83,6 +84,7 @@ zielForm.addEventListener("submit", async (event) => {
     return;
   }
   fehlerAus(zielForm, zielHinweis);
+  zielWirdBearbeitet = false;
   await zielAnzeigen();
 });
 
@@ -100,6 +102,7 @@ async function listeZeigen() {
 listeZeigen();
 
 async function zielAnzeigen() {
+  if (zielWirdBearbeitet) return;
   const ziel = await zielVonHeute();
 
   if (ziel) {
@@ -116,6 +119,7 @@ async function zielAnzeigen() {
   }
 }
 zielBearbeiten.addEventListener('click', () => {
+  zielWirdBearbeitet = true;
   zielFeld.value = zielText.textContent;
   zielZeile.hidden = true;               
   zielFeld.hidden = false;

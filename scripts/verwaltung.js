@@ -4,9 +4,8 @@ export async function verwaltungZeigen() {
   const liste = document.getElementById('alleEintraege');
   if (!liste) return;
 
-  liste.innerHTML = '';
-
   const eintraege = await alleEintraege();
+  liste.replaceChildren();
 
   for (const eintrag of eintraege) {
     const li = document.createElement('li');

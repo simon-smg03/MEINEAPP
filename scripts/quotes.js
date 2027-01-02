@@ -8,7 +8,7 @@ const zitate = [
   { text: "Wenn du es in deinem Geist siehst, wirst du es in deinen Händen halten.", autor: "Bob Proctor" },
   { text: "Alles, was wir sind, ist das Ergebnis dessen, was wir gedacht haben.", autor: "Buddha" },
   { text: "Die beste Zeit, einen Baum zu pflanzen, war vor zwanzig Jahren. Die zweitbeste Zeit ist jetzt.", autor: "Chinesisches Sprichwort" },
-  { text: "Glaube an dich selbst und alles wird möglich sein.", autor: "Theodore Roosevelt" }
+  { text: "Glaub, du kannst und du bist auf halbem Weg.", autor: "Theodore Roosevelt" },
 ];
 
 export async function zufallsZitat() {
