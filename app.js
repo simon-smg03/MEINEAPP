@@ -7,8 +7,9 @@ import { verwaltungZeigen } from './scripts/verwaltung.js';
 
 const eingabeMain = document.getElementById('eingabe');
 const appMain = document.getElementById('app');
-const navButtons = document.querySelectorAll('#app nav button');
+const navButtons = document.querySelectorAll('#app [data-seite]');
 const seiten = document.querySelectorAll('#app .seite');
+const zurueckButton = document.getElementById('zurueck');
 const pauseFeld = document.getElementById('pauseInput');
 
 const dankbarkeitFeld = document.getElementById('dankbarkeit');
@@ -26,6 +27,8 @@ const zielBearbeiten = document.getElementById('zielBearbeiten');
 const speichernButton = document.getElementById('speichern');
 const speichernText = document.getElementById('speichernText');
 const HALTEDAUER = 2500;
+const SLOGAN = 'Innehalten. Danken. Wachsen.';
+document.getElementById('slogan').textContent = SLOGAN;
 const weiterButton = document.getElementById('weiter');
 const ZIELE = {
   instagram: { name: "Instagram", url: "instagram://" },
@@ -128,13 +131,16 @@ zielBearbeiten.addEventListener('click', () => {
 });
 zielAnzeigen();
 
+function zitatEinsetzen(zitat, textId, quelleId) {
+  document.getElementById(textId).textContent = `„${zitat.text}“`;
+  document.getElementById(quelleId).textContent = `— ${zitat.autor}`;
+}
+
 async function bildschirmZeigen() {
   await hintergrundAnwenden();
   const zitat = await zufallsZitat();
-  const zitatElement = document.getElementById('zitat');
-  const zitatQuelleElement = document.getElementById('zitatQuelle');
-  zitatElement.textContent = `„${zitat.text}“`;
-  zitatQuelleElement.textContent = `— ${zitat.autor}`;
+  zitatEinsetzen(zitat, 'zitat', 'zitatQuelle');
+  zitatEinsetzen(zitat, 'startZitat', 'startZitatQuelle');
 }
 bildschirmZeigen();
 
@@ -213,6 +219,7 @@ function seiteZeigen(name) {
   for (const seite of seiten) {
     seite.hidden = seite.id !== name;
   } 
+  zurueckButton.hidden = name === 'start';
 }
 
 for (const button of navButtons) {

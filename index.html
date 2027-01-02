@@ -99,103 +99,105 @@
       <button type="button" id="weiter">Weiter zu Instagram</button>
     </main>
 
+    <main id="app" hidden>
+      <button type="button" id="zurueck" data-seite="start" hidden>‹ Zurück</button>
 
-  <main id="app" hiddden>
+      <!-- Startseite -->
+      <section id="start" class="seite">
+        <h1>ThankASec</h1>
+        <p id="slogan"></p>
 
-
-
-  <main id="app" hidden>
-  <button type="button" id="zurueck" data-seite="start" hidden>‹ Zurück</button>
-
-  <section id="start" class="seite">
-    <h1>ThankASec</h1>
-    <p id="slogan"></p>
-
-    <div class="zitatkarte">
-      <blockquote id="startZitat"></blockquote>
-      <p id="startZitatQuelle"></p>
-      <div class="herzlinie" aria-hidden="true">
-        <svg viewBox="0 0 300 35"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-
-              <path
-                d="M5 18 H112
-                   C120 18 123 12 130 18
-                   L143 27
-                   L150 5
-                   L157 27
-                   L170 18
-                   C177 12 180 18 188 18
-                   H295"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-
+        <div class="zitatkarte">
+          <blockquote id="startZitat"></blockquote>
+          <p id="startZitatQuelle"></p>
+          <div class="herzlinie" aria-hidden="true">
+            <svg viewBox="0 0 300 24">
+              <path d="M5 12H128M172 12H295" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M150 20C150 20 139 13.5 139 8C139 5 141.5 3 144.5 3C147 3 149 4.5 150 6.5C151 4.5 153 3 155.5 3C158.5 3 161 5 161 8C161 13.5 150 20 150 20Z" fill="currentColor"/>
             </svg>
-      </div>
-    </div>
+          </div>
+        </div>
 
-    <nav>
-      <button type="button" class="navkarte" data-seite="eintraege">
-        <svg class="icon" viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true">
-
-              <path d="M8 6h13"/>
-              <path d="M8 12h13"/>
-              <path d="M8 18h13"/>
-              <path d="M3 6h.01"/>
-              <path d="M3 12h.01"/>
-              <path d="M3 18h.01"/>
-
+        <nav>
+          <button type="button" class="navkarte" data-seite="eintraege">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
             </svg>
-        <span class="navtext">
-          <strong>Einträge</strong>
-          <small>Deine Dankbarkeitseinträge</small>
-        </span>
-        <svg class="pfeil" viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true">
+            <span class="navtext">
+              <strong>Einträge</strong>
+              <small>Deine Dankbarkeitseinträge</small>
+            </span>
+            <svg class="icon pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="m9 18 6-6-6-6"/>
             </svg>
-      </button>
-      <!-- TODO: Zitate, Design, Rückblick, Einstellungen -->
-    </nav>
-  </section>
+          </button>
+          <button type="button" class="navkarte" data-seite="zitate">
+           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M10 8H6v5h4c0 2-1 3-3 3M19 8h-4v5h4c0 2-1 3-3 3"/>
+           </svg>
+           <span class="navtext">
+             <strong>Zitate</strong>
+             <small>Deine Zitatsammlung</small>
+           </span>
+           <svg class="icon pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+           </svg>
+         </button>
+         <button type="button" class="navkarte" data-seite="design">
+           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+             <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>
+           </svg>
+           <span class="navtext">
+             <strong>Design</strong>
+             <small>Hintergrund &amp; Stil</small>
+           </span>
+           <svg class="icon pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+             <path d="m9 18 6-6-6-6"/>
+           </svg>
+         </button>
+         <button type="button" class="navkarte" data-seite="rueckblick">
+           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+             <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+           </svg>
+           <span class="navtext">
+             <strong>Rückblick</strong>
+            <small>Dein Jahr im Überblick</small>
+           </span>
+           <svg class="icon pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+             <path d="m9 18 6-6-6-6"/>
+           </svg>
+         </button>
+         <button type="button" class="navkarte" data-seite="einstellungen">
+           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+             <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+           </svg>
+           <span class="navtext">
+             <strong>Einstellungen</strong>
+            <small>Pausendauer &amp; mehr</small>
+           </span>
+           <svg class="icon pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+             <path d="m9 18 6-6-6-6"/>
+           </svg>
+         </button>
+        </nav>
+      </section>
 
-  <!-- deine Unterseiten, jetzt ALLE mit hidden -->
-  </main>
-
-
-
-
-  <main id="app" hidden>
-  <nav>
-    <button type="button" data-seite="eintraege">Einträge</button>
-    <button type="button" data-seite="zitate">Zitate</button>
-    <button type="button" data-seite="aussehen">Aussehen</button>
-    <button type="button" data-seite="einstellungen">Einstellungen</button>
-    <button type="button" data-seite="tutorial">Tutorial</button>
-  </nav>
-  <section id="eintraege" class="seite">
-    <ul id="alleEintraege"></ul>
-  </section>
-  <section id="zitate" class="seite" hidden></section>
-  <section id="aussehen" class="seite" hidden></section>
-  <section id="einstellungen" class="seite" hidden>
-    <label for="pauseInput">Pausendauer (in Minuten):</label>
-    <input type="number" id="pauseInput" min="1">
-  </section>
-  <section id="tutorial" class="seite" hidden></section>
-  </main>
+      <!-- Unterseiten -->
+      <section id="eintraege" class="seite" hidden>
+        <ul id="alleEintraege"></ul>
+      </section>
+      <section id="zitate" class="seite" hidden></section>
+      <section id="design" class="seite" hidden></section>
+      <section id="rueckblick" class="seite" hidden>
+        <p>Kommt bald</p>
+      </section>
+      <section id="einstellungen" class="seite" hidden>
+        <label for="pauseInput">Pausendauer (in Minuten):</label>
+        <input type="number" id="pauseInput" min="1">
+        <button type="button" data-seite="tutorial">Tutorial</button>
+      </section>
+      <section id="tutorial" class="seite" hidden></section>
+    </main>
 
     <script type="module" src="app.js"></script>
   </body>
