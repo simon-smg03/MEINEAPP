@@ -186,7 +186,7 @@ input::placeholder, textarea::placeholder { color: rgba(23, 43, 77, 0.55); }
 }
 
 
-.app {
+#app {
   max-width: 500px;
   margin: 0 auto;
   padding: 48px 20px;
@@ -196,7 +196,7 @@ input::placeholder, textarea::placeholder { color: rgba(23, 43, 77, 0.55); }
   text-align: center;
 }
 
-.app h1 {
+#app h1 {
   font-family: Georgia, serif;
   font-size: 40px;
   margin: 0;
@@ -241,19 +241,3 @@ input::placeholder, textarea::placeholder { color: rgba(23, 43, 77, 0.55); }
   flex-direction: column;
 }
 
-/* 4d: Symbolfarben */
-.navkarte[data-seite="eintraege"] .icon:first-child {
-  color: #ff8a8a;
-}
-
-.navkarte[data-seite="ziele"] .icon:first-child {
-  color: #ffd166;
-}
-
-.navkarte[data-seite="dankbarkeit"] .icon:first-child {
-  color: #7ee8fa;
-}
-
-.navkarte[data-seite="zitate"] .icon:first-child {
-  color: #c77dff;
-}
